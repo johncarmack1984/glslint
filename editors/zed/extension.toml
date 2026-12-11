@@ -1,6 +1,6 @@
 id = "glslint-lsp"
 name = "glslint"
-version = "0.1.0"
+version = "0.9.0"
 schema_version = 1
 authors = ["John Carmack"]
 description = "GLSL diagnostics for WebGL toolkits (luma.gl/deck.gl, maplibre, ShaderToy), including shaders embedded in JS/TS, from the glslint language server."

@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.0](https://github.com/johncarmack1984/glslint/compare/v0.8.2...v0.9.0) (2026-12-11)
+
+
+### Features
+
+* **zed:** add a Zed extension that runs glslint's language server ([#72](https://github.com/johncarmack1984/glslint/issues/72)) ([7ddc524](https://github.com/johncarmack1984/glslint/commit/7ddc52440cca7280ce5c27fbf222d5bd3e3b8128))
+* **zed:** get the Zed extension ready for Zed's registry ([#74](https://github.com/johncarmack1984/glslint/issues/74)) ([a813230](https://github.com/johncarmack1984/glslint/commit/a813230ab7fa37435e3bb5390f78a7620f54b94e))
+
 ## [0.8.2](https://github.com/johncarmack1984/glslint/compare/v0.8.1...v0.8.2) (2026-11-01)
 
 
