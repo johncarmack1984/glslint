@@ -134,6 +134,10 @@ The load-bearing principle: glslint doesn't replicate an ecosystem's runtime sem
 
 A minimal VS Code / Cursor extension lives in [`editors/vscode/`](editors/vscode/). It's a thin LSP client that launches `glslint lsp` and shows its diagnostics on GLSL files — and on shaders embedded in `.ts`/`.js` tagged templates, mapped live to the TypeScript line as you type. See that folder's README to run it (`F5` dev host, or `vsce package`). Point `glslint.path` at the built binary (e.g. `target/debug/glslint`) if it isn't on the editor's PATH.
 
+A Zed extension lives in [`editors/zed/`](editors/zed/). It starts `glslint lsp` for GLSL files and for the shaders embedded in TypeScript, TSX, and JavaScript files. Until the extension is in Zed's registry, install it from a clone of this repo: click **Install Dev Extension** on Zed's extensions page and select `editors/zed`. Because Zed compiles the extension to WebAssembly, it needs Rust installed through rustup.
+
+The extension runs the first `glslint` on your project's shell `PATH`. `glslangValidator` must be on that `PATH` too. The Homebrew formula installs both. For GLSL files, install Zed's GLSL extension too, because it defines the language. To run another build, set `lsp.glslint.binary.path` in Zed's settings together with `"arguments": ["lsp"]`, because Zed starts that path itself with only the arguments you list.
+
 ## How it works
 
 - `assemble.rs`: hoists the target's own `#version` to the top, injects default precision, then the dialect prelude and injected-`#define` defaults (when a preset applies), the discovered/declared shared library, and the prelude + module blocks — recording a per-line map back to the originals. Source is otherwise passed through **verbatim**; the one exception is dialect directive expansion, where each rewritten line keeps the loc of the pragma it came from, so a diagnostic inside the expansion still points at the author's `#pragma`. Stage is inferred from the filename (`*.vert.glsl` / `*.frag.glsl` / `*.comp.glsl`); bare module fragments are wrapped in a dummy shell for syntax-only checking.

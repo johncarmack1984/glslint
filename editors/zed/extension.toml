@@ -1,0 +1,16 @@
+id = "glslint"
+name = "glslint"
+version = "0.1.0"
+schema_version = 1
+authors = ["John Carmack"]
+description = "GLSL diagnostics for WebGL toolkits (luma.gl/deck.gl, maplibre, ShaderToy), including shaders embedded in JS/TS, from the glslint language server."
+repository = "https://github.com/johncarmack1984/glslint"
+
+[language_servers.glslint]
+languages = ["GLSL", "TypeScript", "TSX", "JavaScript"]
+
+[language_servers.glslint.language_ids]
+GLSL = "glsl"
+TypeScript = "typescript"
+TSX = "typescriptreact"
+JavaScript = "javascript"
